@@ -26,6 +26,11 @@ import { badges, identity, projects, skills } from '../data/content';
       <p class="eyebrow">Études de cas</p><h2>Projets</h2>
       <div class="filters" role="group" aria-label="Filtrer les projets">{['Tous','Java','C','Collaboration'].map((filter, index) => <button type="button" data-filter={filter} aria-pressed={index===0 ? 'true' : 'false'}>{filter}</button>)}</div>
       <div class="bento projects">{projects.map(project => <article class="card project" data-category={project.category} data-project={project.slug}><div class="project-art" aria-hidden="true"><span class="project-mark">{project.mark}</span><i></i><i></i><i></i></div><div class="project-body"><p class="eyebrow">{project.label}</p><h3>{project.title}</h3><p>{project.summary}</p><a href={'/projets/' + project.slug + '/'} aria-label={'Lire l’étude de cas ' + project.title}>Lire l’étude de cas <span aria-hidden="true">↗</span></a></div></article>)}</div>
+      <article class="card current upcoming-project">
+        <p class="eyebrow">Projet à venir · Java</p>
+        <h3>ColonyFlow</h3>
+        <p>Projet Java en cours de développement.</p>
+      </article>
     </section>
     <section id="certifications" class="section" data-animate>
       <p class="eyebrow">Cisco Networking Academy</p><h2>Badges et formations</h2>
@@ -33,7 +38,33 @@ import { badges, identity, projects, skills } from '../data/content';
     </section>
     <section id="parcours" class="section about" data-animate>
       <div><p class="eyebrow">Université Paris Cité</p><h2>Parcours</h2></div>
-      <ol class="timeline"><li><strong>L2 Informatique</strong><p>Programmation en Java et C, modélisation et travail en équipe.</p></li><li><strong>L3 Informatique</strong><p>Approfondissement des bases en algorithmique, systèmes et réseaux. En projet, travail par tickets, branches, revues et tests.</p></li><li><strong>Rentrée 2027</strong><p>Objectif master informatique et recherche d’alternance.</p></li></ol>
+      <ol class="timeline">
+        <li>
+          <p class="eyebrow">2023–2024</p>
+          <strong>Baccalauréat général</strong>
+          <p>Spécialités mathématiques et physique-chimie.</p>
+        </li>
+        <li>
+          <p class="eyebrow">2024–2025</p>
+          <strong>L1 Informatique générale · Université Paris Cité</strong>
+          <p>Premiers programmes en Java et premières pages web en HTML et CSS, avec une initiation à JavaScript. Découverte du fonctionnement des machines, de la représentation binaire, de la modélisation des bases de données et des requêtes SQL. Mathématiques pour l’informatique et première approche du retour sur trace (backtracking).</p>
+        </li>
+        <li>
+          <p class="eyebrow">2025–2026</p>
+          <strong>L2 Informatique fondamentale · Université Paris Cité</strong>
+          <p>Approfondissement de la programmation orientée objet en Java à travers des jeux développés en équipe. En C, manipulation de pointeurs, allocation dynamique et représentation d’une arborescence dans le projet ChaMa.</p>
+        </li>
+        <li>
+          <p class="eyebrow">2026–2027</p>
+          <strong>L3 Informatique fondamentale · Université Paris Cité</strong>
+          <p>Algorithmique et graphes, programmation fonctionnelle en OCaml, logique, systèmes d’exploitation et réseaux. En systèmes, travail sur les appels système et les entrées-sorties de fichiers. En réseau, étude de l’adressage, de la commutation et du routage.</p>
+        </li>
+        <li>
+          <p class="eyebrow">Rentrée 2027</p>
+          <strong>Objectif master informatique</strong>
+          <p>Recherche d’une alternance.</p>
+        </li>
+      </ol>
     </section>
     <section id="contact" class="section contact" data-animate>
       <p class="eyebrow">Contact</p><h2>Échanger sur mon parcours</h2>

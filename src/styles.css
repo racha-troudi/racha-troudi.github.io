@@ -126,3 +126,7 @@ dt{font-weight:750;margin-bottom:.55rem}dd{margin:0}
 .button:hover,.theme:hover,.filters button:hover,.commands button:hover{border-color:var(--accent)}
 @media(max-width:850px){.hero-grid{inset:-.7rem -.4rem}.home .hero{min-height:auto}.hero h1{font-size:clamp(4.4rem,12vw,7.3rem)}}
 @media(max-width:550px){.hero h1{font-size:clamp(3.55rem,15vw,5rem);margin-block:1rem 1.2rem}.hero::before{background:radial-gradient(ellipse at 68% 20%,var(--hero-glow),transparent 65%)}.project-art{min-height:6.5rem}.project-body{padding:1.15rem}.section>h2,.about h2{margin-bottom:1.35rem}}
+
+.upcoming-project{margin-top:1rem}
+.timeline .eyebrow{margin-bottom:.2rem}
+.timeline li:not(:last-child){padding-bottom:1.55rem}

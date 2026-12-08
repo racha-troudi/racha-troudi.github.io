@@ -4,7 +4,7 @@ import Terminal from '../components/Terminal.astro';
 import { badges, identity, projects, skills } from '../data/content';
 ---
 <Site>
-  <div class="shell">
+  <div class="shell home">
     <section class="hero" aria-labelledby="titre">
       <div>
         <p class="eyebrow"><span class="signal"></span>L3 Informatique · Université Paris Cité</p>
@@ -12,7 +12,7 @@ import { badges, identity, projects, skills } from '../data/content';
         <p class="lead">Du raisonnement algorithmique au logiciel, en passant par les systèmes et les réseaux.</p>
         <div class="actions"><a class="button primary" href="#projets">Explorer les projets ↓</a><a class="button" href="#contact">Me contacter</a></div>
       </div>
-      <div class="hero-side"><Terminal /><aside class="current"><p class="eyebrow">Actuellement</p><p>En L3 en Île-de-France. Objectif master informatique et alternance à la rentrée 2027.</p></aside></div>
+      <div class="hero-side"><div class="hero-grid" aria-hidden="true"></div><Terminal /><aside class="current"><p class="eyebrow">Actuellement</p><p>En L3 en Île-de-France. Objectif master informatique et alternance à la rentrée 2027.</p></aside></div>
     </section>
     <section id="a-propos" class="section about" data-animate>
       <div><p class="eyebrow">À propos</p><h2>Un parcours généraliste</h2></div>
@@ -25,7 +25,7 @@ import { badges, identity, projects, skills } from '../data/content';
     <section id="projets" class="section" data-animate>
       <p class="eyebrow">Études de cas</p><h2>Projets</h2>
       <div class="filters" role="group" aria-label="Filtrer les projets">{['Tous','Java','C','Collaboration'].map((filter, index) => <button type="button" data-filter={filter} aria-pressed={index===0 ? 'true' : 'false'}>{filter}</button>)}</div>
-      <div class="bento projects">{projects.map(project => <article class="card project" data-category={project.category}><span class="project-mark" aria-hidden="true">{project.mark}</span><p class="eyebrow">{project.label}</p><h3>{project.title}</h3><p>{project.summary}</p><a href={'/projets/' + project.slug + '/'} aria-label={'Lire l’étude de cas ' + project.title}>Lire l’étude de cas ↗</a></article>)}</div>
+      <div class="bento projects">{projects.map(project => <article class="card project" data-category={project.category} data-project={project.slug}><div class="project-art" aria-hidden="true"><span class="project-mark">{project.mark}</span><i></i><i></i><i></i></div><div class="project-body"><p class="eyebrow">{project.label}</p><h3>{project.title}</h3><p>{project.summary}</p><a href={'/projets/' + project.slug + '/'} aria-label={'Lire l’étude de cas ' + project.title}>Lire l’étude de cas <span aria-hidden="true">↗</span></a></div></article>)}</div>
     </section>
     <section id="certifications" class="section" data-animate>
       <p class="eyebrow">Cisco Networking Academy</p><h2>Badges et formations</h2>

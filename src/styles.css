@@ -76,3 +76,53 @@ dt{font-weight:750;margin-bottom:.55rem}dd{margin:0}
 @media(max-width:850px){.hero,.about{grid-template-columns:1fr;gap:1.2rem}.hero{padding-block:3.5rem}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.shell{width:calc(100% - 1.5rem)}.top{display:grid;grid-template-columns:1fr auto;gap:.45rem}.top nav{grid-row:2;grid-column:1/-1;justify-content:start;gap:.4rem .8rem}.top nav a{font-size:.8rem}h1{font-size:clamp(3.1rem,15vw,4.4rem)}.skills,.projects,.badges,.case-grid{grid-template-columns:1fr}.badge{grid-template-columns:64px minmax(0,1fr)}.badge img{width:64px;height:64px}.detail{padding-block:2.5rem}.footer{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Couverture et mise en page éditoriale */
+:root{--accent-wash:#5fdcea12;--purple-wash:#c7a9ff16;--hero-glow:#554fb963;--art-bg:#141e38;--art-ink:#aaeef7}
+:root[data-theme=light]{--accent-wash:#0594a415;--purple-wash:#8464cc1c;--hero-glow:#b8a4ed70;--art-bg:#e1e9fb;--art-ink:#214769}
+.home .hero{position:relative;isolation:isolate;min-height:clamp(35rem,70vh,49rem)}
+.hero::before{content:'';position:absolute;z-index:-1;inset:0 calc((100% - 100vw)/2);background:radial-gradient(ellipse at 76% 32%,var(--hero-glow),transparent 51%),radial-gradient(ellipse at 18% 80%,var(--accent-wash),transparent 48%);pointer-events:none}
+.hero h1{font-size:clamp(4rem,9.3vw,8.8rem);line-height:.87;letter-spacing:-.08em;margin-block:1.2rem 1.65rem}
+.hero h1 span{margin-top:.12em}
+.hero .lead{max-width:37ch}
+.hero-side{position:relative;padding:.9rem 0;isolation:isolate}
+.hero-grid{position:absolute;inset:-1.6rem -1.1rem;z-index:-1;border:1px solid var(--line);border-radius:1.4rem;background:linear-gradient(to right,var(--accent-wash) 1px,transparent 1px),linear-gradient(to bottom,var(--accent-wash) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(145deg,#000 38%,transparent 100%);pointer-events:none}
+.terminal,.current{background:color-mix(in srgb,var(--panel) 95%,var(--raised));border-radius:1rem}
+.terminal-head{padding-block:.85rem}
+.current{padding:1.1rem 1.3rem}
+.section>h2,.about h2{margin-bottom:1.8rem}
+.section>.eyebrow,.about .eyebrow{margin-bottom:.55rem}
+.about:has(.timeline){background:linear-gradient(110deg,var(--purple-wash),transparent 55%)}
+.about>div:first-child,.section>h2{max-width:18ch}
+.skills .card{position:relative;background:linear-gradient(155deg,var(--raised),var(--panel) 70%);padding:1.35rem}
+.skills .tech{border-radius:50%;width:2.9rem;height:2.9rem;border-color:color-mix(in srgb,var(--purple) 46%,var(--line))}
+.skills .stack{font-size:.87rem;font-weight:650}
+.projects .project{padding:0;display:flex;flex-direction:column;overflow:hidden;background:var(--panel)}
+.project-body{padding:1.45rem;flex:1;display:flex;flex-direction:column}
+.project-body h3{font-size:clamp(1.25rem,2.4vw,1.8rem);letter-spacing:-.035em}
+.project-body a{margin-top:auto;align-self:start;padding-top:.45rem}
+.project-art{min-height:8.4rem;position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;color:var(--art-ink);background:radial-gradient(ellipse at 60% 100%,var(--hero-glow),transparent 75%),var(--art-bg);border-bottom:1px solid var(--line)}
+.project-art::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,currentColor 1px,transparent 1px),linear-gradient(currentColor 1px,transparent 1px);background-size:24px 24px;opacity:.10;mask-image:linear-gradient(120deg,transparent 10%,#000 85%);z-index:-1}
+.project-art .project-mark{float:none;margin:0;font:700 1.5rem ui-monospace,monospace;width:3.75rem;height:3.75rem;border-radius:.9rem;color:var(--art-ink);background:var(--art-bg);border-color:currentColor;box-shadow:0 12px 35px var(--shadow)}
+.project-art i{position:absolute;z-index:-1;border:1px solid currentColor;opacity:.55}
+[data-project=attack-on-worms] .project-art i{width:43%;height:64%;border-radius:50%;border-color:currentColor transparent transparent;transform:rotate(-18deg) translateX(10%)}
+[data-project=attack-on-worms] .project-art i:nth-of-type(2){transform:rotate(21deg) translateX(-10%)}
+[data-project=attack-on-worms] .project-art i:nth-of-type(3){width:.5rem;height:.5rem;left:71%;top:30%;border-radius:50%;border-color:currentColor;background:currentColor}
+[data-project=skyjo] .project-art i{width:2.65rem;height:3.6rem;border-radius:.55rem;transform:translateX(-2.6rem) rotate(-23deg)}
+[data-project=skyjo] .project-art i:nth-of-type(2){transform:translateX(2.6rem) rotate(23deg)}
+[data-project=skyjo] .project-art i:nth-of-type(3){display:none}
+[data-project=chama] .project-art i{width:45%;height:1px;border-width:1px 0 0;transform:translateY(-1.3rem)}
+[data-project=chama] .project-art i:nth-of-type(2){width:60%;transform:none}
+[data-project=chama] .project-art i:nth-of-type(3){transform:translateY(1.3rem)}
+[data-project=guide-des-adresses] .project-art i{width:44%;height:53%;transform:rotate(-12deg);border-radius:.7rem}
+[data-project=guide-des-adresses] .project-art i:nth-of-type(2){transform:rotate(12deg)}
+[data-project=guide-des-adresses] .project-art i:nth-of-type(3){display:none}
+.badge{background:linear-gradient(135deg,var(--raised),var(--panel) 66%)}
+.badge img{filter:drop-shadow(0 5px 10px var(--shadow))}
+.contact{background:linear-gradient(115deg,var(--raised),var(--panel) 78%);border:1px solid var(--line);border-radius:1.1rem}
+.detail>h1{max-width:14ch}
+.detail .case-grid div{background:linear-gradient(135deg,var(--raised),var(--panel) 78%)}
+.button,.filters button,.theme{min-height:2.55rem}
+.button:hover,.theme:hover,.filters button:hover,.commands button:hover{border-color:var(--accent)}
+@media(max-width:850px){.hero-grid{inset:-.7rem -.4rem}.home .hero{min-height:auto}.hero h1{font-size:clamp(4.4rem,12vw,7.3rem)}}
+@media(max-width:550px){.hero h1{font-size:clamp(3.55rem,15vw,5rem);margin-block:1rem 1.2rem}.hero::before{background:radial-gradient(ellipse at 68% 20%,var(--hero-glow),transparent 65%)}.project-art{min-height:6.5rem}.project-body{padding:1.15rem}.section>h2,.about h2{margin-bottom:1.35rem}}

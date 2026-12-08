@@ -1,0 +1,60 @@
+---
+import { projects } from '../projects';
+import '../styles.css';
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Portfolio de Racha Troudi, étudiante en L3 Informatique à l’Université Paris Cité." />
+    <title>Racha Troudi · Portfolio informatique</title>
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="shell">
+      <a class="brand" href="#" aria-label="Racha Troudi, accueil">RT<span>.</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="https://github.com/racha-troudi">GitHub ↗</a>
+      </nav>
+    </header>
+    <main id="contenu" class="shell">
+      <section class="hero" aria-labelledby="titre">
+        <div>
+          <p class="eyebrow">L3 Informatique · Université Paris Cité</p>
+          <h1 id="titre">Racha<br/>Troudi<span>.</span></h1>
+          <p class="intro">J’explore l’informatique du système au logiciel, avec une formation généraliste et des projets en Java et en C.</p>
+          <a class="button" href="#projets">Découvrir mes projets <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div></div><div></div><div></div></div>
+      </section>
+      <section id="projets" aria-labelledby="titre-projets">
+        <h2 id="titre-projets">Projets universitaires</h2>
+        <div class="projects">
+          {projects.map((project) => (
+            <article>
+              <div class:list={['motif', project.motif]} aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="card-content">
+                <p class="eyebrow">{project.discipline}</p>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <ul aria-label="Technologies">{project.topics.map((topic) => <li>{topic}</li>)}</ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="parcours" class="about" aria-labelledby="titre-parcours">
+        <h2 id="titre-parcours">Mon parcours</h2>
+        <div>
+          <p class="eyebrow">Université Paris Cité</p>
+          <h3>Licence Informatique · L3</h3>
+          <p>Ma formation relie programmation, algorithmique et systèmes d’exploitation. Je souhaite poursuivre en master pour approfondir ces bases et les appliquer à la conception de logiciels.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="shell"><span>Racha Troudi</span><a href="https://github.com/racha-troudi">Voir mon profil GitHub ↗</a></footer>
+  </body>
+</html>

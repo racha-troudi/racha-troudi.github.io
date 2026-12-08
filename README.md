@@ -1,20 +1,20 @@
 # Portfolio de Racha Troudi
 
-Portfolio étudiant en français, construit avec Astro et TypeScript. Les fiches décrivent trois projets universitaires et utilisent des illustrations CSS originales.
+Portfolio étudiant en français, construit avec Astro et TypeScript. Les données éditoriales sont dans `src/data/content.ts`. Les études de cas utilisent un gabarit commun et les commandes du terminal sont exécutées uniquement dans le navigateur.
 
-## Prévisualisation
+## Vérification locale
 
 Avec Node.js 22 et npm :
 
 ```sh
 npm ci
-npm run dev
 npm run check
 npm run build
+npm run preview
 ```
 
-## GitHub Pages
+## Prévisualisation et mise en ligne
 
-Le workflow vérifie et construit le site. Après accord de publication, utiliser le dépôt `racha-troudi/racha-troudi.github.io`, sélectionner GitHub Actions comme source de GitHub Pages et activer la variable de dépôt `PUBLISH_PAGES=true`. Le site sera alors redéployé sur chaque mise à jour de `main`.
+La branche `refonte-portfolio` contient la refonte à relire. Le workflow compile et vérifie cette branche. La mise en ligne se fait depuis `main` via GitHub Pages et exige la variable de dépôt `PUBLISH_PAGES=true`. Le site est conçu pour la racine de `https://racha-troudi.github.io`.
 
-Les descriptions sont éditables dans `src/projects.ts`. Les dépôts des projets universitaires peuvent rester privés.
+Le brouillon du README de profil figure dans `docs/profil-github.md`. Les dépôts de projets universitaires sont privés.

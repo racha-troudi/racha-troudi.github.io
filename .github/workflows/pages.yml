@@ -2,7 +2,7 @@ name: Portfolio Astro
 
 on:
   push:
-    branches: [main]
+    branches: [main, refonte-portfolio]
   pull_request:
   workflow_dispatch:
 

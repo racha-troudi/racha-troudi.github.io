@@ -1,0 +1,18 @@
+---
+import Site from '../../layouts/Site.astro';
+import Case from '../../components/Case.astro';
+import { projects } from '../../data/content';
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<Site title={project.title + ' · Racha Troudi'} description={project.summary}>
+  <article class="shell detail">
+    <a href="/#projets">← Tous les projets</a>
+    <p class="eyebrow">{project.label}</p>
+    <h1>{project.title}</h1>
+    <p class="lead">{project.summary}</p>
+    <Case project={project} />
+  </article>
+</Site>

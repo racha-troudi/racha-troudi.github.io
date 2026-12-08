@@ -1,0 +1,68 @@
+---
+import '../styles.css';
+import { identity } from '../data/content';
+interface Props { title?: string; description?: string }
+const { title = 'Racha Troudi · Portfolio informatique', description = 'Étudiante en L3 Informatique à l’Université Paris Cité. Projets Java, systèmes en C et formations Cisco Networking Academy.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [['#a-propos', 'À propos'], ['#competences', 'Compétences'], ['#projets', 'Projets'], ['#certifications', 'Badges'], ['#parcours', 'Parcours'], ['#contact', 'Contact']];
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="fr_FR" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" />
+  <title>{title}</title>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="header">
+    <div class="top shell">
+      <a href="/" class="logo" aria-label="Racha Troudi, accueil">RT<span>.</span></a>
+      <nav aria-label="Navigation principale">{links.map(([href, label]) => <a href={'/' + href}>{label}</a>)}</nav>
+      <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Activer le thème clair">Thème clair</button>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+  <main id="contenu"><slot /></main>
+  <footer class="shell footer"><span>Racha Troudi · Université Paris Cité</span><a href={identity.github}>GitHub ↗</a></footer>
+  <script is:inline>
+    const themeButton = document.querySelector('#theme');
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeButton.setAttribute('aria-pressed', String(theme === 'light'));
+      themeButton.textContent = theme === 'light' ? 'Thème sombre' : 'Thème clair';
+      themeButton.setAttribute('aria-label', 'Activer le ' + themeButton.textContent.toLowerCase());
+    }
+    try { setTheme(localStorage.getItem('rt-theme') || 'dark'); } catch { setTheme('dark'); }
+    themeButton.addEventListener('click', () => {
+      const mode = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      setTheme(mode);
+      try { localStorage.setItem('rt-theme', mode); } catch {}
+    });
+    function updateProgress() {
+      const range = document.documentElement.scrollHeight - innerHeight;
+      document.querySelector('.progress').style.transform = 'scaleX(' + (range > 0 ? scrollY / range : 0) + ')';
+    }
+    addEventListener('scroll', updateProgress, { passive: true });
+    addEventListener('resize', updateProgress);
+    updateProgress();
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) if (entry.isIntersecting) {
+          entry.target.classList.add('arrive');
+          observer.unobserve(entry.target);
+        }
+      }, { threshold: 0.12 });
+      document.querySelectorAll('[data-animate]').forEach(element => observer.observe(element));
+    }
+  </script>
+</body>
+</html>

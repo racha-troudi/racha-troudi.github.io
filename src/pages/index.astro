@@ -1,60 +1,54 @@
 ---
-import { projects } from '../projects';
-import '../styles.css';
+import Site from '../layouts/Site.astro';
+import Terminal from '../components/Terminal.astro';
+import { badges, identity, projects, skills } from '../data/content';
 ---
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Portfolio de Racha Troudi, étudiante en L3 Informatique à l’Université Paris Cité." />
-    <title>Racha Troudi · Portfolio informatique</title>
-  </head>
-  <body>
-    <a class="skip" href="#contenu">Aller au contenu</a>
-    <header class="shell">
-      <a class="brand" href="#" aria-label="Racha Troudi, accueil">RT<span>.</span></a>
-      <nav aria-label="Navigation principale">
-        <a href="#projets">Projets</a>
-        <a href="#parcours">Parcours</a>
-        <a href="https://github.com/racha-troudi">GitHub ↗</a>
-      </nav>
-    </header>
-    <main id="contenu" class="shell">
-      <section class="hero" aria-labelledby="titre">
-        <div>
-          <p class="eyebrow">L3 Informatique · Université Paris Cité</p>
-          <h1 id="titre">Racha<br/>Troudi<span>.</span></h1>
-          <p class="intro">J’explore l’informatique du système au logiciel, avec une formation généraliste et des projets en Java et en C.</p>
-          <a class="button" href="#projets">Découvrir mes projets <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-art" aria-hidden="true"><div></div><div></div><div></div></div>
-      </section>
-      <section id="projets" aria-labelledby="titre-projets">
-        <h2 id="titre-projets">Projets universitaires</h2>
-        <div class="projects">
-          {projects.map((project) => (
-            <article>
-              <div class:list={['motif', project.motif]} aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-              <div class="card-content">
-                <p class="eyebrow">{project.discipline}</p>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <ul aria-label="Technologies">{project.topics.map((topic) => <li>{topic}</li>)}</ul>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section id="parcours" class="about" aria-labelledby="titre-parcours">
-        <h2 id="titre-parcours">Mon parcours</h2>
-        <div>
-          <p class="eyebrow">Université Paris Cité</p>
-          <h3>Licence Informatique · L3</h3>
-          <p>Ma formation relie programmation, algorithmique et systèmes d’exploitation. Je souhaite poursuivre en master pour approfondir ces bases et les appliquer à la conception de logiciels.</p>
-        </div>
-      </section>
-    </main>
-    <footer class="shell"><span>Racha Troudi</span><a href="https://github.com/racha-troudi">Voir mon profil GitHub ↗</a></footer>
-  </body>
-</html>
+<Site>
+  <div class="shell">
+    <section class="hero" aria-labelledby="titre">
+      <div>
+        <p class="eyebrow"><span class="signal"></span>L3 Informatique · Université Paris Cité</p>
+        <h1 id="titre">Racha <span>Troudi.</span></h1>
+        <p class="lead">Du raisonnement algorithmique au logiciel, en passant par les systèmes et les réseaux.</p>
+        <div class="actions"><a class="button primary" href="#projets">Explorer les projets ↓</a><a class="button" href="#contact">Me contacter</a></div>
+      </div>
+      <div class="hero-side"><Terminal /><aside class="current"><p class="eyebrow">Actuellement</p><p>En L3 en Île-de-France. Objectif master informatique et alternance à la rentrée 2027.</p></aside></div>
+    </section>
+    <section id="a-propos" class="section about" data-animate>
+      <div><p class="eyebrow">À propos</p><h2>Un parcours généraliste</h2></div>
+      <div><p>En troisième année de Licence Informatique à l’Université Paris Cité, j’explore la programmation, l’algorithmique, les systèmes, les réseaux et les données. Les projets universitaires me permettent d’appliquer ces bases à des problèmes concrets, de la modélisation au test.</p><p>Je souhaite poursuivre en master informatique et mettre ces acquis en pratique en alternance. En parallèle, je développe mes connaissances réseau et sécurité avec Cisco Networking Academy.</p></div>
+    </section>
+    <section id="competences" class="section" data-animate>
+      <p class="eyebrow">Cartographie</p><h2>Compétences</h2>
+      <div class="bento skills">{skills.map(skill => <article class="card"><span class="tech" aria-hidden="true">{skill.icon}</span><p class="eyebrow">{skill.level}</p><h3>{skill.title}</h3><p class="stack">{skill.items}</p><p>{skill.example}</p></article>)}</div>
+    </section>
+    <section id="projets" class="section" data-animate>
+      <p class="eyebrow">Études de cas</p><h2>Projets</h2>
+      <div class="filters" role="group" aria-label="Filtrer les projets">{['Tous','Java','C','Collaboration'].map((filter, index) => <button type="button" data-filter={filter} aria-pressed={index===0 ? 'true' : 'false'}>{filter}</button>)}</div>
+      <div class="bento projects">{projects.map(project => <article class="card project" data-category={project.category}><span class="project-mark" aria-hidden="true">{project.mark}</span><p class="eyebrow">{project.label}</p><h3>{project.title}</h3><p>{project.summary}</p><a href={'/projets/' + project.slug + '/'} aria-label={'Lire l’étude de cas ' + project.title}>Lire l’étude de cas ↗</a></article>)}</div>
+    </section>
+    <section id="certifications" class="section" data-animate>
+      <p class="eyebrow">Cisco Networking Academy</p><h2>Badges et formations</h2>
+      <div class="bento badges">{badges.map(badge => <article class="card badge"><img src={badge.image} alt="" width="90" height="90" decoding="async" /><div><p class="eyebrow">{badge.kind}</p><h3>{badge.title}</h3><p><time datetime={badge.iso}>{badge.date}</time> · Cisco</p><p>{badge.summary}</p>{badge.proof && <a href={badge.proof} aria-label={'Justificatif Credly pour ' + badge.title}>Justificatif Credly ↗</a>}</div></article>)}</div>
+    </section>
+    <section id="parcours" class="section about" data-animate>
+      <div><p class="eyebrow">Université Paris Cité</p><h2>Parcours</h2></div>
+      <ol class="timeline"><li><strong>L2 Informatique</strong><p>Programmation en Java et C, modélisation et travail en équipe.</p></li><li><strong>L3 Informatique</strong><p>Approfondissement des bases en algorithmique, systèmes et réseaux. En projet, travail par tickets, branches, revues et tests.</p></li><li><strong>Rentrée 2027</strong><p>Objectif master informatique et recherche d’alternance.</p></li></ol>
+    </section>
+    <section id="contact" class="section contact" data-animate>
+      <p class="eyebrow">Contact</p><h2>Échanger sur mon parcours</h2>
+      <div class="actions"><a class="button primary" href={identity.linkedin}>LinkedIn ↗</a><a class="button" href={identity.github}>GitHub ↗</a></div>
+    </section>
+  </div>
+  <script is:inline>
+    {
+      const buttons = [...document.querySelectorAll('[data-filter]')];
+      const cards = [...document.querySelectorAll('[data-category]')];
+      for (const button of buttons) button.addEventListener('click', () => {
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        for (const card of cards) card.hidden = button.dataset.filter !== 'Tous' && card.dataset.category !== button.dataset.filter;
+        document.dispatchEvent(new Event('scroll'));
+      });
+    }
+  </script>
+</Site>

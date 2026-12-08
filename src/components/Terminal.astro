@@ -1,0 +1,33 @@
+<div class="terminal">
+  <div class="terminal-head"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal interactif</span></div>
+  <p id="terminal-output" role="status">Tapez help pour découvrir les commandes.</p>
+  <form id="terminal-form">
+    <label for="command" aria-label="Commande">$</label>
+    <input id="command" name="command" type="text" autocomplete="off" spellcheck="false" placeholder="help" />
+    <button type="submit">Exécuter</button>
+  </form>
+  <div class="commands" aria-label="Raccourcis">
+    {['whoami','skills','projects','help'].map(command => <button type="button" data-command={command}>{command}</button>)}
+  </div>
+</div>
+<script is:inline>
+  {
+    const form = document.querySelector('#terminal-form');
+    const input = document.querySelector('#command');
+    const output = document.querySelector('#terminal-output');
+    const commands = new Map([
+      ['whoami', 'Racha Troudi · L3 Informatique à l’Université Paris Cité.'],
+      ['skills', 'Java et C en projet · algorithmique et systèmes en cours · réseaux et cybersécurité avec Cisco.'],
+      ['projects', 'Attack On Worms · Skyjo · Mini-Bash (ChaMa) · Guide des meilleures adresses.'],
+      ['help', 'whoami : profil · skills : compétences · projects : études de cas · help : aide.']
+    ]);
+    const run = value => {
+      const command = value.trim().toLowerCase();
+      if (!command) return;
+      output.textContent = commands.get(command) || 'Commande inconnue. Tapez help.';
+      input.value = '';
+    };
+    form.addEventListener('submit', event => { event.preventDefault(); run(input.value); });
+    document.querySelectorAll('[data-command]').forEach(button => button.addEventListener('click', () => run(button.dataset.command)));
+  }
+</script>

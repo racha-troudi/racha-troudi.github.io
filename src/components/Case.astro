@@ -1,0 +1,13 @@
+---
+import { projects } from '../data/content';
+interface Props { project: (typeof projects)[number] }
+const { project } = Astro.props;
+---
+<dl class="case-grid">
+  <div><dt>Contexte et objectif</dt><dd>{project.context}</dd></div>
+  <div><dt>Architecture</dt><dd>{project.architecture}</dd></div>
+  <div><dt>Difficulté et approche</dt><dd>{project.challenge}</dd></div>
+  <div><dt>Vérification</dt><dd>{project.quality}</dd></div>
+</dl>
+<h2>Fonctionnalités et pratiques</h2>
+<ul class="feature-list">{project.features.map(feature => <li>{feature}</li>)}</ul>

@@ -7,6 +7,7 @@ const { project } = Astro.props;
   <div><dt>Contexte et objectif</dt><dd>{project.context}</dd></div>
   <div><dt>Architecture</dt><dd>{project.architecture}</dd></div>
   <div><dt>Difficulté et approche</dt><dd>{project.challenge}</dd></div>
+  {project.contribution && <div><dt>Ma contribution</dt><dd>{project.contribution}</dd></div>}
   <div><dt>Vérification</dt><dd>{project.quality}</dd></div>
 </dl>
 <h2>Fonctionnalités et pratiques</h2>

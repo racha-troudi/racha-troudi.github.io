@@ -36,12 +36,45 @@ import { badges, identity, projects, skills } from '../data/content';
       <p class="eyebrow">Cisco Networking Academy</p><h2>Badges et formations</h2>
       <div class="bento badges">{badges.map(badge => <article class="card badge"><img src={badge.image} alt="" width="90" height="90" decoding="async" /><div><p class="eyebrow">{badge.kind}</p><h3>{badge.title}</h3><p><time datetime={badge.iso}>{badge.date}</time> · Cisco</p><p>{badge.summary}</p>{badge.proof && <a href={badge.proof} aria-label={'Justificatif Credly pour ' + badge.title}>Justificatif Credly ↗</a>}</div></article>)}</div>
     </section>
-    <section id="experiences" class="section" data-animate>
+    <section id="contributions" class="section" data-animate>
       <p class="eyebrow">Université Paris Cité · Travail en équipe</p>
       <h2>Expériences de développement</h2>
       <div class="bento skills">{projects.filter(p=>p.contribution).map(p=>
         <article class="card"><p class="eyebrow">{p.category}</p><h3>{p.title}</h3>
         <p>{p.contribution}</p><a href={'/projets/'+p.slug+'/'}>Explorer {p.title} ↗</a></article>)}</div>
+    </section>
+    <section id="experiences" class="section about" data-animate>
+      <div>
+        <p class="eyebrow">Vente et restauration · Île-de-France</p>
+        <h2>Expériences professionnelles</h2>
+        <p>Au contact des clients, j’ai appris à organiser mes priorités et à coordonner mon travail avec celui de l’équipe.</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <p class="eyebrow">Juillet – septembre 2026 · Paris</p>
+          <strong>Barista · LaCrema Gelato</strong>
+          <p>CDD · 3 mois</p>
+          <p>Accueil des clients, préparation et vente de glaces, de cafés et de boissons.</p>
+        </li>
+        <li>
+          <p class="eyebrow">Juillet – septembre 2025 · Paris</p>
+          <strong>Employée de restauration · JOE &amp; THE JUICE</strong>
+          <p>CDI · 3 mois</p>
+          <p>Service en restauration, relation client et gestion des priorités.</p>
+        </li>
+        <li>
+          <p class="eyebrow">Juillet – septembre 2023 · Paris et périphérie</p>
+          <strong>Vendeuse polyvalente · Paris Baguette France</strong>
+          <p>CDI · 3 mois</p>
+          <p>Vente en boutique, ponctualité et respect des procédures.</p>
+        </li>
+        <li>
+          <p class="eyebrow">Mai – novembre 2022 · Montreuil</p>
+          <strong>Employée polyvalente · KFC France</strong>
+          <p>CDI · 7 mois</p>
+          <p>Service client et travail en équipe en restauration rapide.</p>
+        </li>
+      </ol>
     </section>
     <section id="parcours" class="section about" data-animate>
       <div><p class="eyebrow">Université Paris Cité</p><h2>Parcours</h2></div>
@@ -75,6 +108,7 @@ import { badges, identity, projects, skills } from '../data/content';
     </section>
     <section id="contact" class="section contact" data-animate>
       <p class="eyebrow">Contact</p><h2>Échanger sur mon parcours</h2>
+      <p>Île-de-France · Permis B</p>
       <div class="actions"><a class="button primary" href={identity.linkedin}>LinkedIn ↗</a><a class="button" href={identity.github}>GitHub ↗</a></div>
     </section>
   </div>
@@ -90,3 +124,9 @@ import { badges, identity, projects, skills } from '../data/content';
     }
   </script>
 </Site>
+
+<style>
+  #experiences > div:first-child { max-width:42ch; }
+  #experiences h2 { font-size:clamp(1.65rem,3.3vw,3rem); overflow-wrap:anywhere; }
+  #experiences li p:last-child { margin-top:.4rem; }
+</style>

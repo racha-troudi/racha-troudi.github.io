@@ -1,0 +1,10 @@
+---
+interface Props { slug:string }
+const start = Astro.props.slug === 'skyjo' ? 3 : Astro.props.slug === 'attack-on-worms' ? 0 : -1;
+const labels=['Déplacement en partie','Menu principal','Action en partie','Plateau de jeu','Menu principal','Configuration de la partie'];
+---
+{start>=0 && <div class="gallery">
+  <img src={'/demo/'+start+'.webp'} alt={labels[start]} loading="lazy"/>
+  <div>{labels.slice(start,start+3).map((label,i)=><button type="button" data-frame={start+i} aria-pressed={i===0}>{label}</button>)}</div>
+  {start===0 && <button class="play" type="button">Lire l’animation</button>}
+</div>}

@@ -4,7 +4,7 @@ import { identity } from '../data/content';
 interface Props { title?: string; description?: string }
 const { title = 'Racha Troudi · Portfolio informatique', description = 'Étudiante en L3 Informatique à l’Université Paris Cité. Projets Java, systèmes en C et formations Cisco Networking Academy.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const links = [['#a-propos', 'À propos'], ['#competences', 'Compétences'], ['#projets', 'Projets'], ['#certifications', 'Badges'], ['#parcours', 'Parcours'], ['#contact', 'Contact']];
+const links = [['#a-propos', 'À propos'], ['#competences', 'Compétences'], ['#projets', 'Projets'], ['#certifications', 'Badges'], ['#experiences','Expériences'], ['#parcours', 'Parcours'], ['#contact', 'Contact']];
 ---
 <!doctype html>
 <html lang="fr">
@@ -62,6 +62,47 @@ const links = [['#a-propos', 'À propos'], ['#competences', 'Compétences'], ['#
         }
       }, { threshold: 0.12 });
       document.querySelectorAll('[data-animate]').forEach(element => observer.observe(element));
+    }
+  </script>
+  <div class="reading" aria-hidden="true"></div>
+  <script is:inline>
+    const motionOK = matchMedia('(prefers-reduced-motion: no-preference)');
+    document.querySelectorAll('.gallery').forEach(group=>{
+      const img=group.querySelector('img');
+      const buttons=group.querySelectorAll('[data-frame]');
+      const play=group.querySelector('.play');
+      let current='0', playing=false;
+      const frame=id=>window.framesForPreview?.[id] || '/demo/'+id+'.webp';
+      if(play) play.onclick=()=>{
+        playing=!playing;
+        img.src=frame(current+(playing?'-motion':''));
+        play.textContent=playing?'Arrêter l’animation':'Lire l’animation';
+      };
+      buttons.forEach(button=>{
+
+        button.onclick=()=>{
+          current=button.dataset.frame;
+          playing=false;
+          if(play) play.textContent='Lire l’animation';
+          img.src=frame(current);
+          img.alt=button.textContent;
+          buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+          if(motionOK.matches) img.animate([{opacity:.4,transform:'scale(.98)'},{opacity:1,transform:'none'}],350);
+        };
+      });
+    });
+    if(motionOK.matches && 'IntersectionObserver' in window){
+      const reveal=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+        if(!isIntersecting)return;
+        reveal.unobserve(target);
+        target.animate([{opacity:0,translate:'0 22px'},{opacity:1,translate:'0 0'}],
+          {duration:540,delay:75*([...target.parentElement.children].indexOf(target)%4),fill:'backwards',easing:'ease-out'});
+      }));
+      document.querySelectorAll('.card,.timeline li').forEach(el=>reveal.observe(el));
+      document.querySelectorAll('.card').forEach(el=>el.onpointermove=e=>{
+        const r=el.getBoundingClientRect();
+        el.style.setProperty('--spot',(e.clientX-r.left)+'px '+(e.clientY-r.top)+'px');
+      });
     }
   </script>
 </body>

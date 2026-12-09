@@ -1,8 +1,10 @@
 ---
+import Gallery from "./Gallery.astro";
 import { projects } from '../data/content';
 interface Props { project: (typeof projects)[number] }
 const { project } = Astro.props;
 ---
+<Gallery slug={project.slug}/>
 <dl class="case-grid">
   <div><dt>Contexte et objectif</dt><dd>{project.context}</dd></div>
   <div><dt>Architecture</dt><dd>{project.architecture}</dd></div>

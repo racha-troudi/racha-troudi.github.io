@@ -130,3 +130,29 @@ dt{font-weight:750;margin-bottom:.55rem}dd{margin:0}
 .upcoming-project{margin-top:1rem}
 .timeline .eyebrow{margin-bottom:.2rem}
 .timeline li:not(:last-child){padding-bottom:1.55rem}
+
+.project-art:has(.cover){aspect-ratio:2}
+.project-art .cover{position:absolute;width:100%;height:100%;object-fit:cover}
+.project-art .cover~*{display:none}
+.gallery{margin:2rem auto}
+.gallery img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#101726;border-radius:1rem}
+.gallery div{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+.gallery button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:2rem;padding:.45rem .85rem;cursor:pointer}
+.gallery button[aria-pressed=true]{background:#86e9ea;color:#101726}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes trace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @keyframes drift{to{background-position:44px 22px,44px 22px}}
+ @keyframes signature{from{opacity:0;translate:0 .28em;filter:blur(7px)}}
+ @keyframes spectrum{to{background-position:100% center}}
+ .hero-grid{animation:drift 4.8s ease-out both}
+ .hero h1{animation:signature .75s ease-out}
+ .hero h1 span{background:linear-gradient(115deg,currentColor,#9387eb,currentColor,#9387eb,currentColor) 0 center/240% auto;background-clip:text;-webkit-text-fill-color:transparent;animation:spectrum 4s ease-in-out both,signature .7s .18s backwards}
+ .card:hover{background-image:radial-gradient(280px circle at var(--spot,50% 50%),#819eff21,transparent)}
+ .cover,.tech,.badge img{transition:transform .55s ease}
+ .project:hover .cover{transform:scale(1.055)}
+ .card:hover .tech,.badge:hover img{transform:translateY(-3px) rotate(-5deg)}
+ @supports(animation-timeline:scroll()){
+ .reading{position:fixed;inset:0 0 auto;height:3px;z-index:1000;pointer-events:none;background:linear-gradient(90deg,#35d9db,#aa84ff);transform-origin:left;animation:trace linear both;animation-timeline:scroll()}
+ }
+}
+.gallery .play{margin-top:.8rem;font-weight:700}

@@ -25,7 +25,7 @@ import { badges, identity, projects, skills } from '../data/content';
     <section id="projets" class="section" data-animate>
       <p class="eyebrow">Études de cas</p><h2>Projets</h2>
       <div class="filters" role="group" aria-label="Filtrer les projets">{['Tous','Java','C','Collaboration'].map((filter, index) => <button type="button" data-filter={filter} aria-pressed={index===0 ? 'true' : 'false'}>{filter}</button>)}</div>
-      <div class="bento projects">{projects.map(project => <article class="card project" data-category={project.category} data-project={project.slug}><div class="project-art" aria-hidden="true"><span class="project-mark">{project.mark}</span><i></i><i></i><i></i></div><div class="project-body"><p class="eyebrow">{project.label}</p><h3>{project.title}</h3><p>{project.summary}</p><a href={'/projets/' + project.slug + '/'} aria-label={'Lire l’étude de cas ' + project.title}>Lire l’étude de cas <span aria-hidden="true">↗</span></a></div></article>)}</div>
+      <div class="bento projects">{projects.map(project => <article class="card project" data-category={project.category} data-project={project.slug}><div class="project-art" aria-hidden="true">{["skyjo","attack-on-worms"].includes(project.slug) && <img class="cover" loading="lazy" src={project.slug==="skyjo"?"/demo/3.webp":"/demo/0.webp"} alt=""/>}<span class="project-mark">{project.mark}</span><i></i><i></i><i></i></div><div class="project-body"><p class="eyebrow">{project.label}</p><h3>{project.title}</h3><p>{project.summary}</p><a href={'/projets/' + project.slug + '/'} aria-label={'Lire l’étude de cas ' + project.title}>Lire l’étude de cas <span aria-hidden="true">↗</span></a></div></article>)}</div>
       <article class="card current upcoming-project">
         <p class="eyebrow">Projet à venir · Java</p>
         <h3>ColonyFlow</h3>
@@ -35,6 +35,13 @@ import { badges, identity, projects, skills } from '../data/content';
     <section id="certifications" class="section" data-animate>
       <p class="eyebrow">Cisco Networking Academy</p><h2>Badges et formations</h2>
       <div class="bento badges">{badges.map(badge => <article class="card badge"><img src={badge.image} alt="" width="90" height="90" decoding="async" /><div><p class="eyebrow">{badge.kind}</p><h3>{badge.title}</h3><p><time datetime={badge.iso}>{badge.date}</time> · Cisco</p><p>{badge.summary}</p>{badge.proof && <a href={badge.proof} aria-label={'Justificatif Credly pour ' + badge.title}>Justificatif Credly ↗</a>}</div></article>)}</div>
+    </section>
+    <section id="experiences" class="section" data-animate>
+      <p class="eyebrow">Université Paris Cité · Travail en équipe</p>
+      <h2>Expériences de développement</h2>
+      <div class="bento skills">{projects.filter(p=>p.contribution).map(p=>
+        <article class="card"><p class="eyebrow">{p.category}</p><h3>{p.title}</h3>
+        <p>{p.contribution}</p><a href={'/projets/'+p.slug+'/'}>Explorer {p.title} ↗</a></article>)}</div>
     </section>
     <section id="parcours" class="section about" data-animate>
       <div><p class="eyebrow">Université Paris Cité</p><h2>Parcours</h2></div>

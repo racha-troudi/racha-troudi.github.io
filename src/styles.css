@@ -317,7 +317,7 @@ h2{font-size:clamp(2.1rem,4vw,3.55rem)}
 .detail + .detail{border-top:1px solid var(--line);padding-top:1.25rem}
 .detail:has(+ .detail){padding-bottom:1.5rem}
 .detail .feature-list{margin-bottom:0}
-.detail section + h2{margin-top:1.55rem}
+.detail section + h2, .detail #skyjo-ai { margin-top: 2.25rem; }
 .detail h2{font-size:clamp(1.45rem,3vw,2.4rem)}
 
 .detail .card {
@@ -331,7 +331,13 @@ h2{font-size:clamp(2.1rem,4vw,3.55rem)}
 }
 .detail .card p { margin: 0; }
 .detail .lead { max-width: 68ch; }
-.detail h2 { margin-bottom: 1rem; }
+.detail h2 {
+  margin-bottom: 1.35rem;
+  letter-spacing: -.018em;
+  word-spacing: .11em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
 .detail .feature-list { margin-top: 0; }
 
 @media (hover: hover) {
@@ -355,4 +361,55 @@ h2{font-size:clamp(2.1rem,4vw,3.55rem)}
 }
 @media (max-width: 700px) {
   .case-grid { grid-template-columns: 1fr; gap: .75rem; }
+}
+
+.theme {
+  background: linear-gradient(140deg, #162854, #1d1645);
+  border-color: #5659a2;
+}
+.celestial {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffe59a;
+  box-shadow: 0 0 12px #ffbb55aa;
+  position: relative;
+}
+.celestial::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  background: repeating-conic-gradient(#ffdf87 0deg 10deg, transparent 10deg 45deg);
+  border-radius: 50%;
+  mask: radial-gradient(circle, transparent 9px, black 9.5px);
+}
+[data-theme=light] .theme {
+  background: linear-gradient(145deg, #fff, #dce5ff);
+  border-color: #a7b5ee;
+}
+[data-theme=light] .celestial {
+  background: transparent;
+  box-shadow: inset 6px -4px 0 #493db2;
+  width: 21px;
+  height: 21px;
+}
+[data-theme=light] .celestial::before { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .theme { transition: transform .3s, box-shadow .3s; }
+  .celestial { transition: transform .5s ease; }
+  .theme:hover .celestial { transform: rotate(35deg); }
+  @keyframes reveal-theme {
+    from { clip-path: circle(0 at var(--origin)); filter: brightness(1.2); }
+    to { clip-path: circle(var(--radius) at var(--origin)); filter: brightness(1); }
+  }
+  ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) {
+    animation: reveal-theme .68s cubic-bezier(.36, 0, .17, 1) both;
+    mix-blend-mode: normal;
+  }
+  @supports not selector(::view-transition-new(root)) {
+    body, .header, .card, .button, .terminal, .theme {
+      transition: background-color .38s, color .38s, border-color .38s, box-shadow .3s, transform .3s;
+    }
+  }
 }

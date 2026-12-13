@@ -9,6 +9,13 @@ const links = [['#accueil','Accueil'],['#a-propos', 'À propos'], ['#langages', 
 <!doctype html>
 <html lang="fr">
 <head>
+  <script is:inline>
+    try {
+      if (localStorage.getItem('rt-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {}
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
@@ -28,7 +35,9 @@ const links = [['#accueil','Accueil'],['#a-propos', 'À propos'], ['#langages', 
       <a href="/" class="logo" aria-label="Racha Troudi, accueil"><span>RT</span><b>.</b></a>
       <button class="menu-switch" type="button" aria-expanded="false" aria-controls="site-nav">Menu ☰</button>
       <nav id="site-nav" aria-label="Navigation principale">{links.map(([href, label]) => <a href={'/' + href}>{label}</a>)}</nav>
-      <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Activer le thème clair">☀︎</button>
+      <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Activer le thème clair">
+        <span class="celestial" aria-hidden="true"></span>
+      </button>
     </div>
     <div class="progress" aria-hidden="true"></div>
   </header>
@@ -36,17 +45,33 @@ const links = [['#accueil','Accueil'],['#a-propos', 'À propos'], ['#langages', 
   <footer class="shell footer"><span>Racha Troudi · Université Paris Cité</span><a href={identity.github}>GitHub ↗</a></footer>
   <script is:inline>
     const themeButton = document.querySelector('#theme');
+    const root = document.documentElement;
     function setTheme(theme) {
-      document.documentElement.dataset.theme = theme;
+      root.dataset.theme = theme;
       themeButton.setAttribute('aria-pressed', String(theme === 'light'));
-      themeButton.textContent = theme === 'light' ? '☾' : '☀︎';
       themeButton.setAttribute('aria-label', theme === 'light' ? 'Activer le thème sombre' : 'Activer le thème clair');
     }
-    try { setTheme(localStorage.getItem('rt-theme') || 'dark'); } catch { setTheme('dark'); }
+    setTheme(root.dataset.theme || 'dark');
+
+    let activeTransition;
     themeButton.addEventListener('click', () => {
-      const mode = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-      setTheme(mode);
-      try { localStorage.setItem('rt-theme', mode); } catch {}
+      activeTransition?.skipTransition();
+      const mode = root.dataset.theme === 'light' ? 'dark' : 'light';
+      const applyTheme = () => {
+        setTheme(mode);
+        try { localStorage.setItem('rt-theme', mode); } catch {}
+      };
+      if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        applyTheme();
+        return;
+      }
+      const rect = themeButton.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.style.setProperty('--origin', x + 'px ' + y + 'px');
+      root.style.setProperty('--radius', Math.ceil(radius) + 'px');
+      activeTransition = document.startViewTransition(applyTheme);
     });
     const toggleNav=document.querySelector('.menu-switch');
     const header=document.querySelector('.header');

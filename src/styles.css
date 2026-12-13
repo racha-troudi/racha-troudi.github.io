@@ -267,3 +267,49 @@ h2{font-size:clamp(2.1rem,4vw,3.55rem)}
  .role{text-wrap:balance;line-height:1.35}
  html:has(.interactive){scroll-padding-top:5rem}
 }
+
+/* Lumière et profondeur */
+:root:not([data-theme=light]){
+ --line:#283c66;
+ --beam:linear-gradient(108deg,#47faff 0%,#4bbaff 30%,#8183ff 62%,#d788ff 98%);
+ --panel:#0a132d;
+ --raised:#142652;
+}
+:root:not([data-theme=light]) .hero::before{
+ background:radial-gradient(ellipse at 87% 45%,#891fff40,transparent 36%),
+ radial-gradient(ellipse at 63% 47%,#006dff38,transparent 33%),
+ radial-gradient(ellipse at 10% 12%,#0b5bde26,transparent 40%),
+ linear-gradient(160deg,transparent 64%,#1745bd13);
+}
+.hero h1 span{filter:drop-shadow(0 0 18px #3a85ff44)}
+.orbit canvas{filter:brightness(1.38) saturate(1.18) drop-shadow(0 0 13px #434cffb0)}
+.orbit svg{filter:drop-shadow(0 0 8px #3d8cffb0) drop-shadow(0 0 26px #703aff85)}
+.orbit::before,.orbit::after{
+ content:"";position:absolute;inset:10%;border-radius:50%;pointer-events:none;
+ background:conic-gradient(from 25deg,transparent 4%,#61eaff80 12%,transparent 23% 60%,#d584ff99 75%,transparent 82%);
+ mask:radial-gradient(closest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1px),transparent);
+}
+.orbit::after{inset:6%;transform:rotate(112deg);opacity:.65}
+:root:not([data-theme=light]) .home>.section:not(.contact){
+ background-image:radial-gradient(ellipse at 15% 0%,#1c75ff13,transparent 48%),radial-gradient(ellipse at 98% 85%,#802cff10,transparent 50%);
+}
+.home>.section:not(.contact){border-image:linear-gradient(90deg,transparent,var(--line) 10%,#427cff9c 45%,#9855e87a 62%,var(--line) 90%,transparent) 1}
+.section .eyebrow:not(.card *){display:flex;align-items:center;gap:.7rem}
+.contact .eyebrow{justify-content:center}
+.section .eyebrow:not(.card *):before{content:"";width:1.75rem;height:2px;background:var(--beam);box-shadow:0 0 10px #42beff88}
+.card:is(:hover,:focus-within){border-color:var(--accent);box-shadow:0 0 0 1px #558eff38,0 8px 36px #314ff524,inset 0 0 24px #5631fb12}
+.language-grid .card:nth-child(even) h3{color:var(--purple)}
+.primary{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 0 24px #336dff61,inset 0 1px 1px #ffffff77}
+.primary:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ffffff45 50%,transparent 75%);transform:translateX(-125%)}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes halo-in{from{rotate:-95deg;opacity:0}to{rotate:0deg}}
+ @keyframes gleam{to{transform:translateX(125%)}}
+ @keyframes heading-in{from{filter:blur(4px);opacity:.2;transform:translateY(.25em)}}
+ .orbit::before,.orbit::after{animation:halo-in 4s ease-out both}
+ .primary:is(:hover,:focus-visible):before{animation:gleam .85s ease-out}
+ .section.arrive h2{animation:heading-in .65s ease-out}
+ .orbit svg{transition:translate .35s ease-out}
+ .orbit:hover svg{translate:0 -6px}
+ .card{transition:box-shadow .3s,border-color .3s,transform .3s}
+}
+.orbit{overflow:clip}

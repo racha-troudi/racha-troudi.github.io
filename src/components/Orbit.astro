@@ -1,0 +1,54 @@
+<div class="orbit" aria-hidden="true">
+  <canvas width="920" height="920"></canvas>
+  <svg viewBox="0 0 220 160" fill="none">
+    <defs>
+      <linearGradient id="glass" x2="1" y2=".6">
+        <stop stop-color="#b6ffff"/><stop offset=".26" stop-color="#23dfff"/><stop offset=".56" stop-color="#839fff"/><stop offset="1" stop-color="#ed91ff"/>
+      </linearGradient>
+    </defs>
+    <g stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M66 45 24 80 66 115 M128 19 92 141 M154 45 196 80 154 115" stroke="#4834c3" transform="translate(0 5)"/>
+      <path d="M66 45 24 80 66 115 M128 19 92 141 M154 45 196 80 154 115" stroke="url(#glass)"/>
+    </g>
+  </svg>
+</div>
+<script is:inline>
+(()=>{
+ const orbit=document.querySelector('.orbit'),canvas=orbit.querySelector('canvas'),ctx=canvas.getContext('2d');
+
+ const tau=Math.PI*2;
+ ctx.translate(460,460);
+ const hue=ctx.createLinearGradient(-340,-175,340,175);
+ ['#18ffff','#00aeff','#4643fc','#9e30fb','#ff53ec'].forEach((value,i)=>hue.addColorStop(i/4,value));
+ ctx.globalCompositeOperation='lighter';
+ function render(t){
+   ctx.clearRect(-460,-460,920,920);
+   ctx.strokeStyle=hue;
+   for(let j=0;j<68;j++){
+     let f=j/67;
+     ctx.beginPath();
+     for(let i=0;i<=280;i++){
+       let a=tau*i/280, r=298+58*Math.sin(3*a+4*f+t)+30*Math.cos(5*a-2*f-t*.8)+49*(f-.5);
+       ctx.lineTo(r*Math.cos(a),r*Math.sin(a)*.94);
+     }
+     ctx.globalAlpha=.27+.18*Math.cos(f*tau);ctx.lineWidth=j%11===0?2.8:1.15;ctx.stroke();
+   }
+   ctx.fillStyle=hue;
+   for(let i=0;i<320;i++){
+     let a=i*2.39996+t*.09,r=205+238*((i*7919%997)/997);
+     ctx.globalAlpha=.6+.38*Math.cos(i+t*2);ctx.beginPath();
+     ctx.arc(Math.cos(a)*r,Math.sin(a)*r,i%23===0?3.5:1.2,0,tau);ctx.fill();
+   }
+ }
+ render(0);
+})();
+</script>
+<style>
+@keyframes revolve {
+  from { transform:rotate(-42deg) scale(.86); opacity:.25 }
+  to { transform:rotate(0) scale(1); opacity:1 }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .orbit canvas { animation:revolve 4.5s cubic-bezier(.16,.76,.35,1) both }
+}
+</style>

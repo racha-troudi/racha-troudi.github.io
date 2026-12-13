@@ -4,7 +4,7 @@ import { identity } from '../data/content';
 interface Props { title?: string; description?: string }
 const { title = 'Racha Troudi · Portfolio informatique', description = 'Étudiante en L3 Informatique à l’Université Paris Cité. Projets Java, systèmes en C et formations Cisco Networking Academy.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const links = [['#a-propos', 'À propos'], ['#competences', 'Compétences'], ['#projets', 'Projets'], ['#certifications', 'Badges'], ['#experiences','Expériences'], ['#parcours', 'Parcours'], ['#contact', 'Contact']];
+const links = [['#accueil','Accueil'],['#a-propos', 'À propos'], ['#competences', 'Compétences'], ['#projets', 'Projets'], ['#certifications', 'Badges'], ['#experiences','Expériences'], ['#parcours', 'Parcours'], ['#contact', 'Contact']];
 ---
 <!doctype html>
 <html lang="fr">
@@ -25,9 +25,9 @@ const links = [['#a-propos', 'À propos'], ['#competences', 'Compétences'], ['#
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="header">
     <div class="top shell">
-      <a href="/" class="logo" aria-label="Racha Troudi, accueil">RT<span>.</span></a>
+      <a href="/" class="logo" aria-label="Racha Troudi, accueil"><span>RT</span><b>.</b></a>
       <nav aria-label="Navigation principale">{links.map(([href, label]) => <a href={'/' + href}>{label}</a>)}</nav>
-      <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Activer le thème clair">Thème clair</button>
+      <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Activer le thème clair">☀︎</button>
     </div>
     <div class="progress" aria-hidden="true"></div>
   </header>
@@ -38,8 +38,8 @@ const links = [['#a-propos', 'À propos'], ['#competences', 'Compétences'], ['#
     function setTheme(theme) {
       document.documentElement.dataset.theme = theme;
       themeButton.setAttribute('aria-pressed', String(theme === 'light'));
-      themeButton.textContent = theme === 'light' ? 'Thème sombre' : 'Thème clair';
-      themeButton.setAttribute('aria-label', 'Activer le ' + themeButton.textContent.toLowerCase());
+      themeButton.textContent = theme === 'light' ? '☾' : '☀︎';
+      themeButton.setAttribute('aria-label', theme === 'light' ? 'Activer le thème sombre' : 'Activer le thème clair');
     }
     try { setTheme(localStorage.getItem('rt-theme') || 'dark'); } catch { setTheme('dark'); }
     themeButton.addEventListener('click', () => {
@@ -47,8 +47,16 @@ const links = [['#a-propos', 'À propos'], ['#competences', 'Compétences'], ['#
       setTheme(mode);
       try { localStorage.setItem('rt-theme', mode); } catch {}
     });
+    const menuItems=[...document.querySelectorAll('nav a')];
+    const sections=menuItems.map(a=>document.getElementById(a.hash.slice(1)));
     function updateProgress() {
       const range = document.documentElement.scrollHeight - innerHeight;
+      let active=sections.findLastIndex(section=>section && section.getBoundingClientRect().top<=innerHeight*.34);
+      if(scrollY>=range-3 && sections[0]) active=sections.length-1;
+      menuItems.forEach((a,i)=>{
+        if(i===active) a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      });
       document.querySelector('.progress').style.transform = 'scaleX(' + (range > 0 ? scrollY / range : 0) + ')';
     }
     addEventListener('scroll', updateProgress, { passive: true });
@@ -64,7 +72,7 @@ const links = [['#a-propos', 'À propos'], ['#competences', 'Compétences'], ['#
       document.querySelectorAll('[data-animate]').forEach(element => observer.observe(element));
     }
   </script>
-  <div class="reading" aria-hidden="true"></div>
+
   <script is:inline>
     const motionOK = matchMedia('(prefers-reduced-motion: no-preference)');
     document.querySelectorAll('.gallery').forEach(group=>{

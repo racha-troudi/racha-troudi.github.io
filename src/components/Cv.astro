@@ -1,0 +1,7 @@
+---
+const path = import.meta.env.PUBLIC_CV_PATH;
+---
+{path && <a class="button cv" href={path} download>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+  Télécharger mon CV
+</a>}

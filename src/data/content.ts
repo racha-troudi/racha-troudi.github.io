@@ -24,7 +24,7 @@ export const projects = [
     category: 'Java',
     label: 'IA de jeu · Java',
     mark: '▦',
-    summary: 'Une adaptation de Skyjo avec trois niveaux d’IA autonomes. La stratégie avancée estime la valeur des cartes cachées pour choisir ses coups.',
+    summary: 'Affrontez des adversaires automatisés à trois niveaux de difficulté. Au niveau avancé, ils évaluent les coups possibles à partir des cartes visibles et des probabilités liées aux cartes cachées.',
     context: 'Projet collectif en Java où joueurs humains et IA peuvent jouer dans la même partie.',
     architecture: 'Le patron Stratégie sépare les décisions des joueurs des règles du jeu. L’interface PlayerStrategy permet de changer de niveau d’IA sans modifier le modèle. TurnManager gère les étapes du tour, dont le choix entre pioche et défausse.',
     challenge: 'Décider avec une information partielle. L’IA avancée estime la valeur des cartes cachées à partir des cartes restantes pour évaluer un remplacement. Elle tient aussi compte des colonnes à compléter et du risque de donner une carte utile au joueur suivant.',

@@ -5,12 +5,19 @@ interface Props { project: (typeof projects)[number] }
 const { project } = Astro.props;
 ---
 <Gallery slug={project.slug}/>
-<dl class="case-grid">
-  <div><dt>Contexte et objectif</dt><dd>{project.context}</dd></div>
-  <div><dt>Architecture</dt><dd>{project.architecture}</dd></div>
-  <div><dt>Difficulté et approche</dt><dd>{project.challenge}</dd></div>
-  <div><dt>Vérification</dt><dd>{project.quality}</dd></div>
-</dl>
+<div class="case-grid">
+  {[
+    ['Contexte et objectif', project.context],
+    ['Architecture', project.architecture],
+    ['Difficulté et approche', project.challenge],
+    ['Vérification', project.quality],
+  ].map(([label, description], index) => (
+    <details class="case-panel" open={index === 0}>
+      <summary>{label}</summary>
+      <p>{description}</p>
+    </details>
+  ))}
+</div>
 {project.slug === 'skyjo' && <section aria-labelledby="skyjo-ai">
   <h2 id="skyjo-ai">Comment l’IA joue</h2>
   <div class="bento skills">

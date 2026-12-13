@@ -11,11 +11,11 @@ const { project } = Astro.props;
     ['Architecture', project.architecture],
     ['Difficulté et approche', project.challenge],
     ['Vérification', project.quality],
-  ].map(([label, description], index) => (
-    <details class="case-panel" open={index === 0}>
-      <summary>{label}</summary>
+  ].map(([label, description]) => (
+    <section class="card case-panel">
+      <h3>{label}</h3>
       <p>{description}</p>
-    </details>
+    </section>
   ))}
 </div>
 {project.slug === 'skyjo' && <section aria-labelledby="skyjo-ai">

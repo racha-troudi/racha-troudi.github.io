@@ -22,7 +22,7 @@ export const projects = [
     slug: 'skyjo',
     title: 'Skyjo',
     category: 'Java',
-    label: 'IA de jeu · Java',
+    label: 'Modélisation de jeu',
     mark: '▦',
     summary: 'Affrontez des adversaires automatisés à trois niveaux de difficulté. Au niveau avancé, ils évaluent les coups possibles à partir des cartes visibles et des probabilités liées aux cartes cachées.',
     context: 'Projet collectif en Java où joueurs humains et IA peuvent jouer dans la même partie.',

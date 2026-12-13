@@ -18,7 +18,19 @@ export const skills = [
 
 export const projects = [
   { slug: 'attack-on-worms', title: 'Attack On Worms', category: 'Java', label: 'Simulation 2D', mark: '↗', summary: 'Un jeu d’artillerie où simulation physique, règles et interfaces évoluent ensemble.', context: 'Projet universitaire collectif en Java. Deux équipes jouent à tour de rôle avec des projectiles et un inventaire partagé.', architecture: 'Le modèle gère les équipes et les tours. dyn4j simule les interactions physiques. Les interfaces Swing et terminal s’appuient sur les contrôleurs.', challenge: 'Synchroniser la simulation et les règles avec l’affichage. La séparation du modèle, des contrôleurs et des vues permet de tester les comportements indépendamment.', features: ['Trajectoires et collisions', 'Inventaire et dégâts', 'Sauvegarde locale', 'Interfaces graphique et textuelle'], quality: 'Compilation Java 21, 299 tests locaux réussis et workflow GitHub Actions vérifié.' },
-  { slug: 'skyjo', title: 'Skyjo', category: 'Java', label: 'Modélisation de jeu', mark: '▦', summary: 'Des règles de jeu, deux modes et trois niveaux de stratégies automatisées.', context: 'Projet universitaire collectif en Java autour d’un jeu de cartes à manches et à points.', architecture: 'Le modèle distingue la pioche, la défausse, la grille, les tours et le calcul des scores. Des classes de stratégie portent les choix des adversaires automatisés.', challenge: 'Gérer des variantes sans disperser les règles. Les modes classique et action partagent le déroulement général et isolent les effets des cartes spéciales.', features: ['Modes classique et action', 'Scores et manches', 'Trois niveaux de stratégie', 'Interfaces graphique et textuelle'], quality: 'Compilation Java 21, 157 tests locaux réussis et workflow GitHub Actions vérifié.' },
+  {
+    slug: 'skyjo',
+    title: 'Skyjo',
+    category: 'Java',
+    label: 'IA de jeu · Java',
+    mark: '▦',
+    summary: 'Une adaptation de Skyjo avec trois niveaux d’IA autonomes. La stratégie avancée estime la valeur des cartes cachées pour choisir ses coups.',
+    context: 'Projet collectif en Java où joueurs humains et IA peuvent jouer dans la même partie.',
+    architecture: 'Le patron Stratégie sépare les décisions des joueurs des règles du jeu. L’interface PlayerStrategy permet de changer de niveau d’IA sans modifier le modèle. TurnManager gère les étapes du tour, dont le choix entre pioche et défausse.',
+    challenge: 'Décider avec une information partielle. L’IA avancée estime la valeur des cartes cachées à partir des cartes restantes pour évaluer un remplacement. Elle tient aussi compte des colonnes à compléter et du risque de donner une carte utile au joueur suivant.',
+    features: ['Parties avec des joueurs humains et des IA', 'Modes classique et action', 'Scores et manches', 'Interfaces graphique et textuelle'],
+    quality: 'Compilation Java 21, 157 tests locaux réussis et workflow GitHub Actions vérifié.',
+  },
   { slug: 'chama', title: 'Mini-Bash · ChaMa', category: 'C', label: 'Programmation système', mark: '$', summary: 'Simuler une arborescence en mémoire et interpréter les commandes d’un fichier.', context: 'Projet collectif réalisé dans le cadre du cours de langage C de L2.', architecture: 'La lecture du fichier de commandes, leur interprétation et les opérations sur l’arborescence sont réparties entre modules C. Des pointeurs relient les structures de données.', challenge: 'Maintenir une arborescence cohérente au fil des opérations. Le projet distingue les commandes reconnues, leurs arguments et la gestion des erreurs.', features: ['Navigation avec ls, cd et pwd', 'Création avec mkdir et touch', 'Manipulation avec rm, cp et mv', 'Recherche et affichage avec find et print'], quality: 'Compilation GCC, scénario fourni et test de la commande echo exécutés avec succès en CI.' },
   { slug: 'guide-des-adresses', title: 'Guide des meilleures adresses', category: 'Collaboration', label: 'Projet de promotion', mark: '⌘', summary: 'Construire un guide partagé et intégrer les contributions d’une promotion.', context: 'Mini-projet collaboratif mené à l’échelle de la promotion.', architecture: 'Le travail s’organise entre le dépôt commun, les forks des contributeurs et les branches dédiées. Les merge requests servent à relire les changements.', challenge: 'Coordonner des contributions parallèles. Le backlog permet de répartir les tâches et la revue des modifications aide à harmoniser les contenus avant leur intégration.', features: ['Forks et branches de travail', 'Priorisation du backlog', 'Merge requests et relecture', 'Retour réflexif sur la collaboration'], quality: 'Étude de cas consacrée au processus de contribution et de coordination.' },
 ];
@@ -29,4 +41,11 @@ export const badges = [
   { title: 'CCNA: Switching, Routing, and Wireless Essentials', date: '11 mars 2026', iso: '2026-03-11', kind: 'Attestation de formation', summary: 'Commutation, routage, VLAN et réseaux sans fil.', image: '/badges/badge-1.webp', proof: proof + '80344048-dd06-4edd-83dd-76d91f8f91a8/public_url' },
   { title: 'Cisco Networking Academy Learn-A-Thon 2026', date: '1er mai 2026', iso: '2026-05-01', kind: 'Badge de participation', summary: 'Participation à un événement de formation Learn-A-Thon.', image: '/badges/badge-2.webp', proof: proof + '3db38e55-2e8f-4108-ac85-10a2534004de' },
   { title: 'Introduction to Cybersecurity', date: '5 mars 2026', iso: '2026-03-05', kind: 'Attestation de formation', summary: 'Fondamentaux de la cybersécurité et sécurité réseau.', image: '/badges/badge-3.webp', proof: proof + 'b85a18a9-6a50-4765-8986-877b1408716d/public_url' },
+];
+
+
+export const skyjoStrategies = [
+  { title: 'Simple', description: 'Compare la carte disponible aux cartes visibles de sa grille. Si la carte obtenue améliore une case révélée, elle la remplace. Sinon, l’IA révèle une carte cachée.' },
+  { title: 'Intermédiaire', description: 'Compare plusieurs emplacements selon le gain en points et cherche à compléter des colonnes de cartes identiques.' },
+  { title: 'Avancée', description: 'Estime la valeur des cartes cachées à partir de la distribution des cartes restantes. Elle évalue le gain espéré d’un remplacement et vérifie si sa défausse peut aider le prochain joueur à compléter une colonne.' },
 ];

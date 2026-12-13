@@ -1,6 +1,6 @@
 ---
 import Gallery from "./Gallery.astro";
-import { projects } from '../data/content';
+import { projects, skyjoStrategies } from '../data/content';
 interface Props { project: (typeof projects)[number] }
 const { project } = Astro.props;
 ---
@@ -11,5 +11,14 @@ const { project } = Astro.props;
   <div><dt>Difficulté et approche</dt><dd>{project.challenge}</dd></div>
   <div><dt>Vérification</dt><dd>{project.quality}</dd></div>
 </dl>
+{project.slug === 'skyjo' && <section aria-labelledby="skyjo-ai">
+  <h2 id="skyjo-ai">Comment l’IA joue</h2>
+  <div class="bento skills">
+    {skyjoStrategies.map(strategy => <div class="card">
+      <h3>{strategy.title}</h3>
+      <p>{strategy.description}</p>
+    </div>)}
+  </div>
+</section>}
 <h2>Fonctionnalités et pratiques</h2>
 <ul class="feature-list">{project.features.map(feature => <li>{feature}</li>)}</ul>

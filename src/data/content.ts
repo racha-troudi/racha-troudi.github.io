@@ -5,9 +5,12 @@ export const identity = {
 };
 
 export const skills = [
+  { title: 'Systèmes d’exploitation', level: 'L3 · Semestre 5', icon: '$_', items: 'C · Unix · processus · tubes anonymes', example: 'Créer un processus avec fork, y lancer un programme avec exec et vérifier son état de sortie avec waitpid. Relier deux commandes avec pipe et dup2, puis fermer les descripteurs inutilisés pour que le lecteur détecte la fin du flux.' },
+  { title: 'Programmation fonctionnelle', level: 'L3 · Semestre 5', icon: 'λ', items: 'OCaml · types algébriques · filtrage par motifs', example: 'Représenter une expression par un arbre et la simplifier récursivement en traitant chaque forme par filtrage de motifs. Utiliser List.fold_left pour accumuler un résultat au fil d’une liste.' },
+  { title: 'Algorithmique des graphes', level: 'L3 · Semestre 5', icon: 'G', items: 'Parcours en largeur (BFS) et en profondeur (DFS)', example: 'Trouver un plus court chemin dans un graphe non pondéré avec BFS et détecter un cycle dans un graphe orienté avec DFS. Comparer le coût de ces parcours selon la représentation du graphe, en listes ou en matrice d’adjacence.' },
   { title: 'Développement logiciel', level: 'Pratique en projet', icon: 'Java', items: 'Java · POO · AWT/Swing · Maven', example: 'Modéliser les règles et séparer la logique de jeu de son interface.' },
-  { title: 'Systèmes', level: 'Pratique en projet et en cours', icon: 'C', items: 'C · Linux · Bash · Makefile · mémoire', example: 'Représenter une arborescence et parcourir ses nœuds avec des pointeurs.' },
-  { title: 'Informatique fondamentale', level: 'Acquis académiques', icon: 'λ', items: 'OCaml · Python · graphes · récursivité · logique · automates', example: 'Étudier les structures de données, les algorithmes et leur complexité.' },
+  { title: 'Programmation en C', level: 'Pratique en projet et en cours', icon: 'C', items: 'C · Linux · Bash · Makefile · mémoire', example: 'Représenter une arborescence et parcourir ses nœuds avec des pointeurs.' },
+  { title: 'Informatique fondamentale', level: 'Acquis académiques', icon: '∀', items: 'Python · logique · automates · complexité', example: 'Formaliser un problème, choisir une structure de données et évaluer le temps de calcul d’un algorithme.' },
   { title: 'Réseaux et sécurité', level: 'Apprentissage Cisco', icon: 'IP', items: 'TCP/IP · adressage · VLAN · routage · commutation', example: 'Approfondir la connectivité et les fondamentaux de la sécurité réseau.' },
   { title: 'Web et données', level: 'Acquis académiques', icon: 'SQL', items: 'HTML · CSS · JavaScript · PHP · SQL', example: 'Relier une interface web à des données structurées.' },
   { title: 'Qualité et collaboration', level: 'Pratique en projet', icon: 'Git', items: 'Git · GitLab · GitHub Actions · JUnit · Mockito · JaCoCo · Checkstyle', example: 'Travailler par branches, documenter et automatiser les vérifications.' },

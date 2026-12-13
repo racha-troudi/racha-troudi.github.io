@@ -228,3 +228,42 @@ h2{font-size:clamp(2.1rem,4vw,3.55rem)}
  html{scroll-padding-top:9rem}
 }
 .hero h1 span{margin-left:.055em}
+
+.language-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.language-grid h3,.resume h3{color:var(--accent);font-size:1.18rem;letter-spacing:-.02em}
+.language-grid p,.resume p{margin:0;font-size:.95rem}
+.resume ul{padding:0;margin:0;list-style:none;color:var(--muted)}
+.resume a{display:inline-block;margin-top:.85rem}
+#cv .actions{align-items:center}
+.cv-status{color:var(--muted);margin:0 .6rem 0 0}
+.top nav{gap:clamp(.65rem,1.35vw,1.3rem)}
+@media(max-width:1050px){
+ .top{display:grid;grid-template-columns:1fr auto;gap:.4rem;padding-block:.5rem}
+ .top nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:.75rem;padding-bottom:.5rem}
+ .language-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:850px){
+ .top nav{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:.72rem .2rem}
+ .top nav a{font-size:clamp(.68rem,2.85vw,.8rem);text-align:center}
+ .resume{grid-template-columns:1fr}
+ html{scroll-padding-top:9rem}
+}
+@media(max-width:500px){
+ .top nav{grid-template-columns:repeat(4,auto)}
+ .top nav a{font-size:.68rem}
+ .language-grid{gap:.65rem}
+ .language-grid .card{padding:.8rem}
+ .language-grid p{font-size:.83rem}
+ html{scroll-padding-top:11rem}
+}
+.menu-switch{display:none}
+@media(max-width:850px){
+ .interactive .top{grid-template-columns:1fr auto auto;gap:0 .7rem}
+ .interactive .menu-switch{display:block;font-size:.88rem;font-weight:650;border-radius:2rem;padding:.53rem 1rem;background:var(--panel);border:1px solid var(--line)}
+ .menu-switch[aria-expanded=false]+nav{display:none}
+ .interactive #site-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .6rem;padding-block:.7rem;max-height:65vh;overflow:auto}
+ .interactive #site-nav a{text-align:left;font-size:.86rem;padding:.58rem .25rem}
+ .interactive nav a[aria-current]::after{display:none}
+ .role{text-wrap:balance;line-height:1.35}
+ html:has(.interactive){scroll-padding-top:5rem}
+}

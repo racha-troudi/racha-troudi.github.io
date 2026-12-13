@@ -11,9 +11,9 @@ import { badges, identity, projects, skills } from '../data/content';
       <div class="intro">
         <p class="eyebrow"><span class="signal"></span>En recherche d’alternance · Septembre 2027</p>
         <h1 id="titre">Racha <span>Troudi</span></h1>
-        <p class="role">Étudiante en informatique</p>
-        <p class="lead">En L3 à l’Université Paris Cité, je développe des jeux en Java et j’explore les systèmes en C. Je prépare ma candidature en master d’informatique.</p>
-        <div class="actions"><a class="button primary" href="#projets">Voir mes projets <span aria-hidden="true">→</span></a><Cv /><a class="button" href="#contact">Me contacter</a></div>
+        <p class="role">Développement logiciel &amp; gestion de projet</p>
+        <p class="lead">J’aime traduire un besoin en fonctionnalités, concevoir l’architecture d’une application et organiser le travail en équipe. Du premier prototype aux tests automatisés, je m’intéresse autant au code qu’aux décisions qui font avancer un projet.</p>
+        <div class="actions"><a class="button primary" href="#projets">Voir mes projets <span aria-hidden="true">→</span></a><a class="button" href="#cv">Mon CV ↓</a><a class="button" href="#contact">Me contacter</a></div>
         <div class="socials">
           <a href={identity.github} aria-label="GitHub de Racha Troudi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.76-.24.76-.53v-2.06c-3.08.67-3.73-1.3-3.73-1.3-.51-1.28-1.24-1.62-1.24-1.62-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.46-.28-5.04-1.23-5.04-5.47 0-1.21.43-2.2 1.14-2.97-.11-.28-.49-1.41.11-2.93 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.52 0C16.87 5.17 17.8 5.47 17.8 5.47c.6 1.52.22 2.65.11 2.93.71.77 1.14 1.76 1.14 2.97 0 4.25-2.59 5.18-5.05 5.46.4.34.75 1.01.75 2.04v3.04c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg></a>
           <a href={identity.linkedin} aria-label="LinkedIn de Racha Troudi">in</a>
@@ -22,13 +22,28 @@ import { badges, identity, projects, skills } from '../data/content';
       <Orbit />
     </section>
     <section id="a-propos" class="section about" data-animate>
-      <div><p class="eyebrow">À propos</p><h2>Mon <span>parcours</span></h2>
-      <p>Ma licence en informatique fondamentale relie les mathématiques, l’algorithmique, les systèmes et les réseaux. Ce qui me plaît dans un projet, c’est de partir d’une règle simple et de comprendre tout ce qu’il faut pour la programmer.</p>
-      <p>Dans Skyjo, par exemple, j’ai retravaillé le déroulement des parties et les tests associés. Je complète aussi ma formation en réseaux et en cybersécurité avec Cisco Networking Academy.</p></div>
+      <div><p class="eyebrow">À propos</p><h2>Mon <span>profil</span></h2>
+      <p>En L3 Informatique fondamentale à l’Université Paris Cité, je travaille sur des problèmes qui vont de la modélisation de données à la communication entre processus. En Java, je sépare la logique métier de l’interface. En C, je travaille au plus près du système, avec la mémoire, les fichiers et les processus.</p>
+      <p>En équipe, j’utilise les tickets pour découper les fonctionnalités, les branches Git pour développer en parallèle et l’intégration continue pour vérifier les changements. Je cherche une alternance où je pourrai associer développement, analyse des besoins et coordination technique.</p></div>
       <Terminal />
     </section>
+    <section id="langages" class="section" data-animate>
+      <p class="eyebrow">Programmation et technologies web</p><h2>Langages</h2>
+      <div class="language-grid">
+        {[
+          ['Python','Algorithmique et manipulation de données'],
+          ['C','Mémoire, pointeurs et appels système'],
+          ['Java','Conception objet, interfaces Swing et tests'],
+          ['OCaml','Récursivité et filtrage par motifs'],
+          ['HTML','Structure et sémantique des pages'],
+          ['CSS','Mises en page adaptatives et animations'],
+          ['JavaScript','Interactions avec les éléments d’une page'],
+          ['SQL','Requêtes et jointures entre tables']
+        ].map(([name,use])=><article class="card"><h3>{name}</h3><p>{use}</p></article>)}
+      </div>
+    </section>
     <section id="competences" class="section" data-animate>
-      <p class="eyebrow">Cartographie</p><h2>Compétences</h2>
+      <p class="eyebrow">Savoir-faire technique</p><h2>Compétences</h2>
       <div class="bento skills">{skills.map(skill => <article class="card"><span class="tech" aria-hidden="true">{skill.icon}</span><p class="eyebrow">{skill.level}</p><h3>{skill.title}</h3><p class="stack">{skill.items}</p><p>{skill.example}</p></article>)}</div>
     </section>
     <section id="projets" class="section" data-animate>
@@ -42,15 +57,8 @@ import { badges, identity, projects, skills } from '../data/content';
       </article>
     </section>
     <section id="certifications" class="section" data-animate>
-      <p class="eyebrow">Cisco Networking Academy</p><h2>Badges et formations</h2>
+      <p class="eyebrow">Réseaux et cybersécurité</p><h2>Badges et formations</h2>
       <div class="bento badges">{badges.map(badge => <article class="card badge"><img src={badge.image} alt="" width="90" height="90" decoding="async" /><div><p class="eyebrow">{badge.kind}</p><h3>{badge.title}</h3><p><time datetime={badge.iso}>{badge.date}</time> · Cisco</p><p>{badge.summary}</p>{badge.proof && <a href={badge.proof} aria-label={'Justificatif Credly pour ' + badge.title}>Justificatif Credly ↗</a>}</div></article>)}</div>
-    </section>
-    <section id="contributions" class="section" data-animate>
-      <p class="eyebrow">Université Paris Cité · Travail en équipe</p>
-      <h2>Expériences de développement</h2>
-      <div class="bento skills">{projects.filter(p=>p.contribution).map(p=>
-        <article class="card"><p class="eyebrow">{p.category}</p><h3>{p.title}</h3>
-        <p>{p.contribution}</p><a href={'/projets/'+p.slug+'/'}>Explorer {p.title} ↗</a></article>)}</div>
     </section>
     <section id="experiences" class="section about" data-animate>
       <div>
@@ -106,7 +114,7 @@ import { badges, identity, projects, skills } from '../data/content';
         <li>
           <p class="eyebrow">2026–2027</p>
           <strong>L3 Informatique fondamentale · Université Paris Cité</strong>
-          <p>Au semestre 5, j’ai appris à faire communiquer des processus sous Unix, à manipuler des structures récursives en OCaml et à analyser le coût des parcours de graphes. En parallèle, j’étudie la logique et les réseaux, de l’adressage IP au routage.</p>
+          <p>J’ai appris à faire communiquer des processus sous Unix, à manipuler des structures récursives en OCaml et à analyser le coût des parcours de graphes. En parallèle, j’étudie la logique et les réseaux, de l’adressage IP au routage.</p>
         </li>
         <li>
           <p class="eyebrow">Rentrée 2027</p>
@@ -115,9 +123,22 @@ import { badges, identity, projects, skills } from '../data/content';
         </li>
       </ol>
     </section>
+    <section id="cv" class="section" data-animate>
+      <p class="eyebrow">Candidature · Alternance dès septembre 2027</p>
+      <h2>Mon CV</h2>
+      <div class="bento resume">
+        <article class="card"><h3>Formation</h3><p>L3 Informatique fondamentale<br/>Université Paris Cité</p><a href="#parcours">Voir le parcours ↑</a></article>
+        <article class="card"><h3>Langues</h3><ul>{['Français','Anglais','Arabe'].map(language=><li>{language}</li>)}</ul></article>
+        <article class="card"><h3>Mobilité</h3><p>Île-de-France</p><p>Permis B</p></article>
+      </div>
+      <div class="actions">
+        {import.meta.env.PUBLIC_CV_PATH ? <Cv /> : <p class="cv-status">Version PDF à venir</p>}
+        <a class="button" href="#experiences">Voir mes expériences ↑</a>
+      </div>
+    </section>
     <section id="contact" class="section contact" data-animate>
-      <p class="eyebrow">Contact</p><h2>Échanger sur mon parcours</h2>
-      <p>Île-de-France · Permis B</p>
+      <p class="eyebrow">Contact</p><h2>Parlons de vos projets</h2>
+      <p>Développement logiciel, analyse des besoins et coordination de projet</p>
       <div class="actions"><Cv /><a class="button primary" href={identity.linkedin}>LinkedIn ↗</a><a class="button" href={identity.github}>GitHub ↗</a></div>
     </section>
   </div>

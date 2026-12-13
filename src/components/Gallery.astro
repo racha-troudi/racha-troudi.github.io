@@ -1,10 +1,13 @@
 ---
 interface Props { slug:string }
-const start = Astro.props.slug === 'skyjo' ? 3 : Astro.props.slug === 'attack-on-worms' ? 0 : -1;
-const labels=['Déplacement en partie','Menu principal','Action en partie','Plateau de jeu','Menu principal','Configuration de la partie'];
+const {slug} = Astro.props;
+const worms = slug==='attack-on-worms';
+const slides = worms
+  ? [['menu','Menu principal'],['0','Déplacement en partie'],['2','Action en partie']]
+  : [['menu','Menu principal'],['3','Plateau de jeu'],['5','Configuration de la partie']];
 ---
-{start>=0 && <div class="gallery">
-  <img src={'/demo/'+start+'.webp'} alt={labels[start]} loading="lazy"/>
-  <div>{labels.slice(start,start+3).map((label,i)=><button type="button" data-frame={start+i} aria-pressed={i===0}>{label}</button>)}</div>
-  {start===0 && <button class="play" type="button">Lire l’animation</button>}
+{(worms || slug==='skyjo') && <div class="gallery">
+  <img src={'/menus/'+slug+'.webp'} alt="Menu principal" loading="lazy"/>
+  <div>{slides.map(([frame,label])=><button type="button" data-frame={frame} aria-pressed={frame==='menu'}>{label}</button>)}</div>
+  {worms && <button class="play" type="button">Lire l’animation</button>}
 </div>}

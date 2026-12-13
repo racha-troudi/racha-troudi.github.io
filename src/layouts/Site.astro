@@ -2,9 +2,9 @@
 import '../styles.css';
 import { identity } from '../data/content';
 interface Props { title?: string; description?: string }
-const { title = 'Racha Troudi · Portfolio informatique', description = 'Étudiante en L3 Informatique à l’Université Paris Cité. Projets Java, systèmes en C et formations Cisco Networking Academy.' } = Astro.props;
+const { title = 'Racha Troudi · Portfolio informatique', description = 'Développement logiciel, systèmes Linux, réseaux et gestion de projet. Racha Troudi, étudiante en informatique à l’Université Paris Cité.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const links = [['#accueil','Accueil'],['#a-propos', 'À propos'], ['#competences', 'Compétences'], ['#projets', 'Projets'], ['#certifications', 'Badges'], ['#experiences','Expériences'], ['#parcours', 'Parcours'], ['#contact', 'Contact']];
+const links = [['#accueil','Accueil'],['#a-propos', 'À propos'], ['#langages', 'Langages'], ['#competences', 'Compétences'], ['#projets', 'Projets'], ['#certifications', 'Badges'], ['#experiences','Expériences'], ['#parcours', 'Parcours'], ['#cv', 'CV'], ['#contact', 'Contact']];
 ---
 <!doctype html>
 <html lang="fr">
@@ -26,7 +26,8 @@ const links = [['#accueil','Accueil'],['#a-propos', 'À propos'], ['#competences
   <header class="header">
     <div class="top shell">
       <a href="/" class="logo" aria-label="Racha Troudi, accueil"><span>RT</span><b>.</b></a>
-      <nav aria-label="Navigation principale">{links.map(([href, label]) => <a href={'/' + href}>{label}</a>)}</nav>
+      <button class="menu-switch" type="button" aria-expanded="false" aria-controls="site-nav">Menu ☰</button>
+      <nav id="site-nav" aria-label="Navigation principale">{links.map(([href, label]) => <a href={'/' + href}>{label}</a>)}</nav>
       <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Activer le thème clair">☀︎</button>
     </div>
     <div class="progress" aria-hidden="true"></div>
@@ -47,6 +48,21 @@ const links = [['#accueil','Accueil'],['#a-propos', 'À propos'], ['#competences
       setTheme(mode);
       try { localStorage.setItem('rt-theme', mode); } catch {}
     });
+    const toggleNav=document.querySelector('.menu-switch');
+    const header=document.querySelector('.header');
+    header.classList.add('interactive');
+    function showMenu(open){
+      toggleNav.setAttribute('aria-expanded',String(open));
+      toggleNav.textContent=open?'Fermer ×':'Menu ☰';
+    }
+    toggleNav.onclick=()=>showMenu(toggleNav.getAttribute('aria-expanded')==='false');
+    document.querySelector('#site-nav').addEventListener('click',()=>showMenu(false));
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && toggleNav.getAttribute('aria-expanded')==='true'){
+        showMenu(false);toggleNav.focus();
+      }
+    });
+    document.addEventListener('click',event=>{if(!header.contains(event.target))showMenu(false)});
     const menuItems=[...document.querySelectorAll('nav a')];
     const sections=menuItems.map(a=>document.getElementById(a.hash.slice(1)));
     function updateProgress() {
@@ -79,11 +95,12 @@ const links = [['#accueil','Accueil'],['#a-propos', 'À propos'], ['#competences
       const img=group.querySelector('img');
       const buttons=group.querySelectorAll('[data-frame]');
       const play=group.querySelector('.play');
-      let current='0', playing=false;
+      const menu=img.getAttribute('src');
+      let current='menu', playing=false;
       const frame=id=>window.framesForPreview?.[id] || '/demo/'+id+'.webp';
       if(play) play.onclick=()=>{
         playing=!playing;
-        img.src=frame(current+(playing?'-motion':''));
+        img.src=current==='menu' && !playing ? menu : frame((current==='menu'?'1':current)+(playing?'-motion':''));
         play.textContent=playing?'Arrêter l’animation':'Lire l’animation';
       };
       buttons.forEach(button=>{
@@ -92,7 +109,7 @@ const links = [['#accueil','Accueil'],['#a-propos', 'À propos'], ['#competences
           current=button.dataset.frame;
           playing=false;
           if(play) play.textContent='Lire l’animation';
-          img.src=frame(current);
+          img.src=current==='menu' ? menu : frame(current);
           img.alt=button.textContent;
           buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
           if(motionOK.matches) img.animate([{opacity:.4,transform:'scale(.98)'},{opacity:1,transform:'none'}],350);
